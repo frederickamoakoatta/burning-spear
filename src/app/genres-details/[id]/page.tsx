@@ -3,8 +3,8 @@ import GenresDetailsMainArea from '@/components/genres-details/GenresDetailsMain
 import Wrapper from '@/layout/DefaultWrapper';
 import React from 'react';
 
-const page = ({ params }: { params: { id: number } }) => {
-    const id = params.id
+const page = async ({ params }: { params: Promise<{ id: string }> }) => {
+    const id = Number((await params).id)
     return (
         <>
             <Wrapper>

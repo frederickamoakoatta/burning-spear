@@ -148,6 +148,26 @@ export default function EventInfoPage({ page }: { page: PageKey }) {
     return <ComingSoonPage page={page} />;
   }
 
+  if (page === "contact") {
+    return (
+      <main className={`${homepageStyles.page} ${styles.contactLayout}`}>
+        <EventHeader />
+        <section className={styles.contactContent} aria-labelledby="contact-title">
+          <p className={styles.eyebrow}><span />We’re here to help</p>
+          <h1 id="contact-title">Contact <em>the team.</em></h1>
+          <p className={styles.contactIntro}>Choose a topic below to find the latest information about the Ghana @ 70 Homecoming Concert.</p>
+          <div className={styles.contactOptions}>
+            <Link href="/tickets"><span>01</span><strong>Tickets &amp; VIP</strong><small>Ticket announcements and reservations</small><i aria-hidden="true">→</i></Link>
+            <Link href="/partners"><span>02</span><strong>Partnerships</strong><small>Sponsorship and corporate opportunities</small><i aria-hidden="true">→</i></Link>
+            <Link href="/media"><span>03</span><strong>Media enquiries</strong><small>News, interviews, and press materials</small><i aria-hidden="true">→</i></Link>
+          </div>
+          <p className={styles.contactNote}>More event information will be added as details are confirmed.</p>
+        </section>
+        <EventFooter homeHref="/" />
+      </main>
+    );
+  }
+
   return (
     <main className={`${homepageStyles.page} ${page === "homecoming" ? styles.homecomingLayout : ""}`}>
       <EventHeader />

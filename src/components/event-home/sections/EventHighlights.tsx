@@ -7,7 +7,7 @@ const highlights = [
   { number: "03", title: "Live reggae legend", detail: "Burning Spear", icon: "trophy", image: "/slider/slider-01.jpg", position: "72% center", href: "/legend" },
   { number: "04", title: "Premium beachfront", detail: "A coastal concert experience", icon: "palm", image: "/features/premium-beachfront.jpg", position: "center center", href: "/venue-travel" },
   { number: "05", title: "Culture · Music · Heritage", detail: "A homecoming for all", icon: "music", image: "/features/culture-music-heritage.jpg", position: "center", href: "/experience" },
-];
+] as const;
 
 function HighlightIcon({ name }: { name: (typeof highlights)[number]["icon"] }) {
   const iconPaths = {

@@ -36,7 +36,7 @@ export default function EventHeader() {
         <Image className={styles.siteLogo} src="/new/burning-logo.png" alt="Ghana at 70 Homecoming Concert" width={1344} height={756} priority />
       </Link>
       <nav className={[styles.navigation, mobileOpen ? styles.navigationOpen : ""].join(" ")} id="event-navigation" aria-label="Main navigation">
-        {navigation.map((item) => item.children ? (
+        {navigation.map((item) => "children" in item ? (
           <div
             className={`${styles.navDropdown} ${homecomingIsActive ? styles.activeNavDropdown : ""}`}
             key={item.href}

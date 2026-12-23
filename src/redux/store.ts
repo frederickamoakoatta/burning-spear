@@ -61,7 +61,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 // Store
 export const store = configureStore({
-  reducer: persistedReducer as typeof rootReducer,
+  reducer: persistedReducer as unknown as typeof rootReducer,
 
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
