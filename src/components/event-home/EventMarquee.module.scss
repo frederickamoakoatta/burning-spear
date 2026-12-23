@@ -1,0 +1,30 @@
+.strip {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(244, 182, 43, .38);
+  background: #0d100e;
+}
+
+.swiper { overflow: visible; }
+.slide { width: auto !important; }
+.item { min-width: 320px; display: flex; align-items: center; gap: 16px; padding: 14px 30px; border-right: 1px solid rgba(255,255,255,.1); }
+.orbit { position: relative; display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border: 1px solid rgba(244,182,43,.58); border-radius: 50%; color: #f4b62b; }
+.orbit::before, .orbit::after { position: absolute; inset: 4px; border: 1px solid rgba(244,182,43,.22); border-radius: 50%; content: ""; }
+.orbit::after { inset: -4px 8px; border-top-color: transparent; border-bottom-color: transparent; transform: rotate(32deg); }
+.orbit i { font-style: normal; font-size: 17px; font-weight: 800; }
+.orbit svg { width: 26px; height: 22px; fill: currentColor; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
+.item p { display: grid; gap: 3px; margin: 0; }
+.item strong { color: #f3efe6; font: 700 15px/1.2 var(--font-lato), Arial, sans-serif; letter-spacing: .015em; }
+.item small { color: #d0cec5; font-size: 13px; line-height: 1.2; letter-spacing: .02em; }
+.edgeFade { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0d100e, transparent 7%, transparent 93%, #0d100e); }
+
+@media (max-width: 680px) {
+  .item { min-width: 270px; gap: 12px; padding: 12px 20px; }
+  .orbit { width: 42px; height: 42px; flex-basis: 42px; }
+  .item strong { font-size: 13px; }
+  .item small { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit::after { transform: none; }
+}

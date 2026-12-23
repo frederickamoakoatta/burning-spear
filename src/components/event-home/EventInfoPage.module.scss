@@ -1,0 +1,112 @@
+.homecomingLayout :global([data-scroll-reveal]) { opacity: 0; transform: translate3d(0, 42px, 0); transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.homecomingLayout :global([data-scroll-reveal].homepageScrollRevealed) { opacity: 1; transform: none; }
+
+.pageWrap { max-width: 1440px; margin: 0 auto; padding: 28px clamp(22px, 6vw, 96px) 86px; }
+.breadcrumbs { display: flex; align-items: center; gap: 10px; color: #898c85; font: 500 13px/1.3 var(--font-mukta), sans-serif; }
+.breadcrumbs a { color: #d4d0c6; transition: color .2s ease; }
+.breadcrumbs a:hover { color: #f4b62b; }
+.pageHero { position: relative; min-height: 355px; display: flex; align-items: center; overflow: hidden; margin-top: 24px; padding: clamp(36px, 6vw, 80px); border: 1px solid rgba(244,182,43,.24); background: radial-gradient(ellipse at 80% 55%, rgba(244,182,43,.12), transparent 36%), linear-gradient(120deg, #121613, #0c0e0d 70%); }
+.homecomingPage .pageHero { min-height: 405px; }
+.heroCopy { position: relative; z-index: 2; max-width: 700px; }
+.homecomingPage .heroCopy { max-width: 900px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 17px; color: #d0c9b9; font: 700 11px/1.4 var(--font-mukta), sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow > span { width: 22px; height: 2px; background: #f4b62b; }
+.heroCopy h1 { margin: 0; color: #f8f4ea; font: 900 clamp(46px, 6vw, 76px)/1 var(--font-lato), Arial, sans-serif; letter-spacing: -.045em; }
+.homecomingPage .heroCopy h1 { max-width: 860px; font-size: clamp(40px, 4.7vw, 64px); line-height: 1.03; white-space: pre-line; }
+.heroCopy > p:last-child { max-width: 660px; margin: 19px 0 0; color: #c8c7c0; font: 400 17px/1.65 var(--font-mukta), sans-serif; }
+.heroLogo { position: absolute; z-index: 1; right: -5%; bottom: -15%; width: min(47%, 570px); height: auto; opacity: .17; mix-blend-mode: screen; }
+.heroNumber { position: absolute; right: 7%; top: 4%; color: rgba(244,182,43,.13); font: 900 clamp(120px, 22vw, 300px)/1 var(--font-lato), Arial, sans-serif; letter-spacing: -.09em; }
+.sectionGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.homecomingPage .sectionGrid { margin-top: 34px; }
+.infoCard { min-height: 235px; padding: 25px; border: 1px solid rgba(255,255,255,.11); background: linear-gradient(145deg, #111512, #0d100e); }
+.homecomingPage .infoCard { min-height: 255px; }
+.cardIndex { display: inline-flex; align-items: center; justify-content: center; width: 31px; height: 31px; border: 1px solid rgba(244,182,43,.58); border-radius: 50%; color: #f4b62b; font: 700 10px/1 var(--font-lato), Arial, sans-serif; }
+.infoCard h2 { margin: 22px 0 10px; color: #f5f1e8; font: 700 22px/1.2 var(--font-lato), Arial, sans-serif; }
+.infoCard p { margin: 0; color: #b9b9b1; font: 400 15px/1.7 var(--font-mukta), sans-serif; }
+.homecomingMotto { position: relative; display: flex; min-height: 120px; align-items: center; justify-content: center; margin: 28px 0 0; padding: 25px; border-block: 1px solid rgba(244,182,43,.28); color: #f4b62b; font: 700 clamp(22px, 3vw, 34px)/1.25 var(--font-lato), Arial, sans-serif; letter-spacing: -.02em; text-align: center; }
+.homecomingLayout { background: radial-gradient(ellipse at 85% 24%, rgba(244,182,43,.045), transparent 26%), #050605; }
+.homecomingPage { max-width: 1440px; padding: clamp(48px, 5vw, 56px) clamp(24px, 4.1vw, 60px) 56px; }
+.homecomingPage .breadcrumbs { display: none; }
+.homecomingPage .pageHero { min-height: 310px; align-items: center; margin: 0; padding: 0 18px; border: 0; background: transparent; }
+.homecomingPage .heroCopy { max-width: 920px; }
+.homecomingPage .eyebrow { margin-bottom: 20px; color: #f4b62b; font-size: 12px; letter-spacing: .16em; }
+.homecomingPage .eyebrow > span { width: 44px; }
+.homecomingPage .heroCopy h1 { max-width: 920px; font-size: clamp(46px, 5vw, 66px); line-height: 1.02; letter-spacing: -.045em; }
+.homecomingPage .heroCopy h1 em { color: #f4b62b; font-style: normal; }
+.homecomingPage .heroCopy > p:last-child { max-width: 800px; margin-top: 22px; color: #eee; font-size: 16px; line-height: 1.65; }
+.homecomingPage .heroLogo { display: none; }
+.homecomingPage .heroNumber { top: -5px; right: 0; color: rgba(244,182,43,.12); font-size: clamp(270px, 30vw, 420px); letter-spacing: 0; line-height: 1; transform: translate3d(0, var(--scroll-parallax, 0px), 0); }
+.homecomingPage .sectionGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 16px; }
+.homecomingPage .infoCard { position: relative; display: flex; min-height: 326px; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 27px 26px 21px; border: 1px solid rgba(226,174,68,.28); border-radius: 13px; background-color: #10110f; isolation: isolate; transition: transform .32s ease, border-color .32s ease, box-shadow .32s ease; }
+.homecomingPage .infoCard::before, .homecomingPage .infoCard::after { position: absolute; z-index: 0; inset: 0; border-radius: inherit; content: ""; pointer-events: none; }
+.homecomingPage .infoCard::before { background-image: var(--card-image); background-position: center calc(50% + var(--scroll-parallax, 0px)); background-size: cover; transition: background-position .25s ease; }
+.homecomingPage .infoCard::after { background: linear-gradient(180deg, rgba(4,5,4,.12), rgba(4,5,4,.56) 38%, rgba(4,5,4,.96) 100%); }
+.homecomingPage .joomajoCard::before { background-position: center calc(50% + var(--scroll-parallax, 0px)); background-size: cover; }
+.homecomingPage .joomajoCard::after { background: linear-gradient(180deg, rgba(4,5,4,.68), rgba(4,5,4,.76) 48%, rgba(4,5,4,.97)); }
+.homecomingPage .infoCard > * { position: relative; z-index: 1; }
+.homecomingPage .infoCard:hover { transform: translateY(-5px); border-color: rgba(244,182,43,.78); box-shadow: 0 12px 30px rgba(0,0,0,.3), 0 0 22px rgba(244,182,43,.1); }
+.homecomingPage .cardIndex { display: block; width: auto; height: auto; border: 0; border-radius: 0; color: #f4b62b; font-size: 17px; }
+.homecomingPage .cardIndex::after { display: block; width: 37px; height: 2px; margin-top: 12px; background: #f4b62b; content: ""; }
+.homecomingPage .infoCard h2 { margin: 19px 0 9px; color: #fff; font-size: 19px; line-height: 1.2; }
+.homecomingPage .infoCard p { color: rgba(255,255,255,.87); font-size: 14px; line-height: 1.55; }
+.cardArrow { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; margin-top: auto; padding: 0 0 2px; border: 1px solid #f4b62b; border-radius: 50%; color: #f4b62b !important; font: 500 22px/1 var(--font-mukta), sans-serif; transition: transform .22s ease, color .22s ease, background-color .22s ease, box-shadow .22s ease; }
+.cardArrow:hover { transform: translateX(3px); background: #fff; color: #10110e !important; box-shadow: 0 0 15px rgba(244,182,43,.25); }
+.cardArrow:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.homecomingMotto { min-height: 72px; margin-top: 18px; padding: 16px 20px; border: 0; color: #d8b750; font-size: clamp(16px, 1.7vw, 21px); }
+.homecomingCta { position: relative; isolation: isolate; overflow: hidden; min-height: 116px; margin-top: 14px; padding: 24px 36px; border: 1px solid #e2ae00; border-radius: 13px; background: linear-gradient(100deg, rgba(7,8,7,.98), rgba(10,10,8,.82)); box-shadow: 0 0 16px rgba(244,182,43,.08); }
+.homecomingCta::before, .homecomingCta::after { position: absolute; z-index: -1; right: 10%; bottom: -195px; width: 560px; height: 300px; border: 1px solid rgba(244,182,43,.62); border-radius: 50%; content: ""; transform: rotate(-13deg); pointer-events: none; }
+.homecomingCta::after { right: 4%; bottom: -212px; width: 610px; border-color: rgba(244,182,43,.35); }
+.homecomingCta > div, .homecomingCta > a { position: relative; z-index: 1; }
+.homecomingCta p { margin-bottom: 8px; color: #f4b62b; font-size: 10px; }
+.homecomingCta h2 { font-size: clamp(26px, 3vw, 36px); }
+.pageCta > a { border-radius: 999px; transition: transform .22s ease, background .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.pageCta > a:hover { transform: translateY(-2px); border-color: #f4b62b; background: #fff; color: #10110e; box-shadow: 0 8px 24px rgba(244,182,43,.2); }
+.sources { display: flex; flex-wrap: wrap; align-items: center; gap: 13px 21px; margin-top: 18px; padding: 17px 20px; border: 1px solid rgba(244,182,43,.2); background: #0e110f; }
+.sources > span { color: #9c9c93; font: 700 10px/1 var(--font-lato), Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.sources a { color: #e2d5af; font: 500 12px/1.4 var(--font-mukta), sans-serif; transition: color .2s ease; }
+.sources a:hover { color: #f4b62b; }
+.pageCta { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 24px; padding: 28px clamp(22px, 4vw, 52px); border: 1px solid rgba(244,182,43,.32); background: linear-gradient(105deg, #141812, #16140f); }
+.pageCta p { margin: 0 0 8px; color: #c5a94e; font: 700 9px/1 var(--font-lato), Arial, sans-serif; letter-spacing: .14em; }
+.pageCta h2 { margin: 0; color: #f7f2e8; font: 700 clamp(24px, 3vw, 36px)/1.1 var(--font-lato), Arial, sans-serif; }
+.pageCta > a { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 20px; padding: 0 18px; border: 1px solid #f4b62b; border-radius: 4px; background: #f4b62b; color: #10110e; font: 700 13px/1 var(--font-lato), Arial, sans-serif; transition: transform .2s, background .2s, box-shadow .2s; }
+.pageCta > a:hover { transform: translateY(-2px); background: #ffd15c; box-shadow: 0 8px 24px rgba(244,182,43,.2); }
+.pageCta > a:focus-visible, .breadcrumbs a:focus-visible, .sources a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .sectionGrid { grid-template-columns: 1fr 1fr; }
+  .homecomingPage .sectionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .homecomingPage .heroCopy h1 { font-size: clamp(42px, 5.4vw, 56px); }
+  .infoCard:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .heroLogo { width: 58%; right: -13%; }
+}
+
+@media (max-width: 620px) {
+  .pageWrap { padding: 20px 20px 52px; }
+  .pageHero { min-height: 335px; margin-top: 18px; padding: 30px 22px; }
+  .heroCopy { max-width: 100%; }
+  .heroCopy h1 { font-size: clamp(42px, 12vw, 60px); }
+  .homecomingPage .pageHero { min-height: 360px; }
+  .homecomingPage .heroCopy h1 { font-size: clamp(37px, 9.6vw, 50px); }
+  .homecomingPage .heroNumber { top: -28px; right: -70px; font-size: 215px; }
+  .heroCopy > p:last-child { font-size: 15px; }
+  .heroLogo { right: -32%; bottom: -5%; width: 90%; opacity: .12; }
+  .heroNumber { right: -2%; top: 1%; font-size: 130px; }
+  .sectionGrid { grid-template-columns: 1fr; gap: 11px; }
+  .infoCard { min-height: 0; padding: 20px; }
+  .infoCard:last-child:nth-child(odd) { grid-column: auto; }
+  .homecomingPage .infoCard { min-height: 0; }
+  .homecomingPage .sectionGrid { grid-template-columns: 1fr; gap: 14px; }
+  .homecomingPage .infoCard { min-height: 300px; padding: 23px; }
+  .homecomingPage .infoCard h2 { font-size: 19px; }
+  .homecomingCta { min-height: 0; padding: 24px 21px; }
+  .homecomingCta::before, .homecomingCta::after { right: -75%; }
+  .infoCard h2 { margin-top: 16px; font-size: 20px; }
+  .pageCta { align-items: stretch; flex-direction: column; }
+  .pageCta > a { align-self: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homecomingLayout :global([data-scroll-reveal]) { opacity: 1; transform: none; transition: none; }
+  .breadcrumbs a, .sources a, .pageCta > a { transition: none; }
+  .homecomingPage .infoCard, .cardArrow { transition: none; }
+}
