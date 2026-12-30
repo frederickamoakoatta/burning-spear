@@ -16,10 +16,11 @@ const featuredTracks = [
   "Christopher Columbus",
 ];
 
-const videoFeatures = [
-  { title: "Slavery Days", label: "Official audio · Marcus Garvey", videoId: "kPRNcLKNE5c" },
-  { title: "African Teacher", label: "Official audio · Hail H.I.M.", videoId: "AFky4_XpB6c" },
-];
+// Used by the temporarily hidden videos section
+// const videoFeatures = [
+//   { title: "Slavery Days", label: "Official audio · Marcus Garvey", videoId: "kPRNcLKNE5c" },
+//   { title: "African Teacher", label: "Official audio · Hail H.I.M.", videoId: "AFky4_XpB6c" },
+// ];
 
 export default function LegendPage() {
   return (
@@ -29,8 +30,12 @@ export default function LegendPage() {
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}><span />GHANA AT 70 · HOMECOMING CONCERT</p>
           <h1><span>The Man.</span><em>The Music.</em><span>The Message.</span></h1>
-          <p className={styles.lead}>Discover the extraordinary journey of Winston Rodney, known globally as Burning Spear, whose music has inspired generations through powerful messages of African consciousness, freedom and unity.</p>
-          <a className={styles.heroLink} href="#the-legacy"><span className={styles.playIcon} aria-hidden="true">▶</span>Discover His Story</a>
+          <div className={styles.lead}>
+            <p>A music-maker, community icon, educator, spiritual uplifter; Burning Spear’s importance to culture existed before the media spotlight, and has only grown since.</p>
+            <p>For nearly four decades and more than 25 albums, he has carried the torch of the gospel of political activist Marcus Garvey, promoting self-determination and self-reliance for African descendants through lyrics and rhythms that truly deliver the messages of peace and love to all.</p>
+            <p>Not surprisingly, Burning Spear’s path in music began with a fateful encounter with Bob Marley. Both were living in the St. Ann’s parish of Jamaica. As Spear (born Winston Rodney) recalls, “The way the whole thing came about is that I found myself moving along up in the hills of St. Ann’s and I ran into Bob at the same time. And Bob was going to his farm. The man was moving with a donkey and some buckets and a fork, and cutlass and plants. We just reason man-to-man and I-man say wherein I would like to get involved in the music business. And Bob says, ‘All right, just check Studio One’.” It was there that Spear recorded his first two classic albums, Burning Spear and Rocking Time.</p>
+          </div>
+          <a className={styles.heroLink} href="https://en.wikipedia.org/wiki/Burning_Spear" target="_blank" rel="noreferrer"><span className={styles.playIcon} aria-hidden="true">▶</span>Discover His Story</a>
         </div>
         <div className={styles.heroImage}>
           <Image src="/slider/slider-01.jpg" alt="Burning Spear performing live" fill priority sizes="(max-width: 800px) 100vw, 60vw" />
@@ -39,6 +44,7 @@ export default function LegendPage() {
         <span className={styles.heroMark} aria-hidden="true">SPEAR</span>
       </section>
 
+      {/* Temporarily hidden
       <section className={styles.legacy} id="the-legacy" data-scroll-reveal>
         <div className={styles.legacyIntro}>
           <p className={styles.eyebrow}><span />A VOICE ROOTED IN HISTORY</p>
@@ -76,6 +82,7 @@ export default function LegendPage() {
         </div>
         <a className={styles.sourceLink} href="https://www.grammy.com/artists/burning-spear/10824/" target="_blank" rel="noreferrer">Explore Grammy recognition <span aria-hidden="true">↗</span></a>
       </section>
+      */}
 
       <section className={styles.music} aria-labelledby="music-title" data-scroll-reveal>
         <div className={styles.musicHeading}>
@@ -98,6 +105,7 @@ export default function LegendPage() {
         </div>
       </section>
 
+      {/* Temporarily hidden
       <section className={styles.videos} aria-labelledby="videos-title" data-scroll-reveal>
         <div className={styles.sectionHeading}>
           <p className={styles.eyebrow}><span />WATCH · LISTEN · REMEMBER</p>
@@ -114,6 +122,7 @@ export default function LegendPage() {
         </div>
         <a className={styles.channelLink} href="https://www.youtube.com/channel/UC-IgH9OyLNNio7nWEx9L2Kw" target="_blank" rel="noreferrer">Explore Burning Spear on YouTube <span aria-hidden="true">↗</span></a>
       </section>
+      */}
 
       <section className={styles.closing} data-scroll-reveal>
         <span>GHANA @ 70 · HOMECOMING CONCERT</span>

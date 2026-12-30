@@ -1,5 +1,5 @@
-import EventInfoPage from "@/components/event-home/EventInfoPage";
+import PartnersContent from "@/components/event-home/PartnersPage";
 
 export default function PartnersPage() {
-  return <EventInfoPage page="partners" />;
+  return <PartnersContent />;
 }

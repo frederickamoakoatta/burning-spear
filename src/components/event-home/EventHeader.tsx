@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { loadHeroSlides } from "@/utils/heroSlides";
 import styles from "./EventHomepage.module.scss";
 
 const navigation = [
@@ -20,7 +21,7 @@ const navigation = [
   { label: "Tickets & VIP", href: "/tickets" },
   { label: "Venue & Travel", href: "/venue-travel" },
   { label: "Partners", href: "/partners" },
-  { label: "Media", href: "/media" },
+  // { label: "Media", href: "/media" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -29,6 +30,9 @@ export default function EventHeader() {
   const homecomingIsActive = ["/homecoming", "/legend", "/experience"].includes(pathname);
   const [homecomingOpen, setHomecomingOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Prepare the homepage slides in the background for visitors who land on another page.
+  useEffect(() => { void loadHeroSlides(); }, []);
 
   return (
     <header className={styles.header}>

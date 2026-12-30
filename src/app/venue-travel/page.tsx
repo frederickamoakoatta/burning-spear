@@ -1,5 +1,5 @@
-import EventInfoPage from "@/components/event-home/EventInfoPage";
+import VenuePage from "@/components/event-home/VenuePage";
 
 export default function VenueTravelPage() {
-  return <EventInfoPage page="venue" />;
+  return <VenuePage />;
 }

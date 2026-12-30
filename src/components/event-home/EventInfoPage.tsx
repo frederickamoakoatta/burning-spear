@@ -9,7 +9,7 @@ import HomepageScrollEffects from "./HomepageScrollEffects";
 import styles from "./EventInfoPage.module.scss";
 import homepageStyles from "./EventHomepage.module.scss";
 
-type PageKey = "homecoming" | "legend" | "experience" | "tickets" | "venue" | "partners" | "media" | "contact";
+type PageKey = "homecoming" | "legend" | "tickets" | "media" | "contact";
 
 type ContentSection = {
   title: string;
@@ -38,9 +38,9 @@ const pageContent: Record<PageKey, PageContent> = {
     titleAccent: "A Celebration Of Our Identity.",
     intro: "Ghana at 70 is a moment to honour our heritage and reflect on the significance of this concert: a gathering shaped by freedom, identity, resilience and shared roots.",
     sections: [
-      { id: "ghana-at-70", title: "Ghana: 1957–2027", body: "On 6 March 1957, Ghana became a beacon of freedom and hope for Africa. Seventy years later, we come together to celebrate that legacy through the universal language of music.", image: "/slider/slider-02.jpg" },
+      { id: "ghana-at-70", title: "Ghana: 1957–2027", body: "On 6 March 1957, Ghana became a beacon of freedom and hope for Africa. Seventy years later, we come together to celebrate that legacy through the universal language of music.", image: "/features/ghana.jpg" },
       { id: "pan-africanism", title: "The Spirit Of Pan-Africanism", body: "The Ghana @ 70 Homecoming Concert is a celebration of independence, African identity, resilience and the enduring connection between Africa and its diaspora.", image: "/features/african-caribbean-unity.jpg" },
-      { id: "africa-caribbean", title: "Africa And The Caribbean Connection", body: "Headlined by legendary Jamaican reggae icon Burning Spear, this historic gathering seeks to reconnect our roots, honour our shared heritage and celebrate the spirit of Pan-Africanism.", image: "/slider/slider-01.jpg" },
+      { id: "africa-caribbean", title: "Africa And The Caribbean Connection", body: "Headlined by legendary Jamaican reggae icon Burning Spear, this historic gathering seeks to reconnect our roots, honour our shared heritage and celebrate the spirit of Pan-Africanism.", image: "/features/africa-caribbean-connection.jpg" },
       { id: "diaspora", title: "Reconnecting With The Diaspora", body: "Through music and shared heritage, the concert brings people together across Ghana, Africa, the Caribbean and the wider diaspora.", image: "/slider/slider-02.jpg" },
       { id: "heritage-justice", title: "Heritage, Freedom And Reparative Justice", body: "The celebration honours the legacy of independence and the continuing pursuit of freedom, recognition and justice across generations.", image: "/features/culture-music-heritage.jpg" },
       { id: "joomajo", title: "About JooMaJo Entertainment", body: "JooMaJo Entertainment owns this website and presents the Ghana @ 70 Homecoming Concert, bringing this celebration of identity, music and shared heritage to life.", image: "/features/joomajo-entertainment.jpg" },
@@ -65,18 +65,6 @@ const pageContent: Record<PageKey, PageContent> = {
       { label: "Los Angeles Philharmonic artist biography", href: "https://www.laphil.com/people/burning-spear" },
     ],
   },
-  experience: {
-    eyebrow: "Programme · Hospitality · Dress theme",
-    title: "The Experience",
-    intro: "A live concert shaped around music, hospitality, and the feeling of coming home. Programme and guest information will be shared as plans are confirmed.",
-    sections: [
-      { title: "Concert programme", body: "Performance times, supporting acts, and the full evening schedule will be announced here." },
-      { title: "Hospitality", body: "Guest and VIP hospitality details are being prepared alongside the ticket categories." },
-      { title: "Dress theme", body: "The event dress theme will be announced with the programme so guests can plan for the celebration." },
-    ],
-    actionLabel: "View ticket information",
-    actionHref: "/tickets",
-  },
   tickets: {
     eyebrow: "Ticket categories · Reservations",
     title: "Tickets & VIP",
@@ -87,30 +75,6 @@ const pageContent: Record<PageKey, PageContent> = {
       { title: "Groups & corporate bookings", body: "Group and corporate reservation information will be available through the event team once booking opens." },
     ],
     actionLabel: "Ask about ticket updates",
-    actionHref: "/contact",
-  },
-  venue: {
-    eyebrow: "Venue · Accommodation · Visitor information",
-    title: "Venue & Travel",
-    intro: "Plan your visit with venue, accommodation, and travel information. Confirmed guidance will be added as event arrangements are finalised.",
-    sections: [
-      { title: "Venue information", body: "The reference artwork names La Palm Royal Beach Hotel. The final venue and address should be confirmed before travel plans are made." },
-      { title: "Getting to Accra", body: "Visitor guidance for airport transfers, local transport, and arrival timing will be published with the confirmed venue details." },
-      { title: "Where to stay", body: "Accommodation suggestions and visitor resources will be added once the event location and partner arrangements are confirmed." },
-    ],
-    actionLabel: "Ask a travel question",
-    actionHref: "/contact",
-  },
-  partners: {
-    eyebrow: "Sponsorship · Corporate opportunities",
-    title: "Partners",
-    intro: "Join a landmark celebration connecting music, culture, and Ghana's 70th anniversary with audiences in Ghana and across the diaspora.",
-    sections: [
-      { title: "Sponsorship", body: "Partnership opportunities can support the concert, cultural programming, hospitality, and audience experiences." },
-      { title: "Corporate hospitality", body: "Corporate guest and hospitality options will be shared as the event programme and ticket packages are confirmed." },
-      { title: "Work with the event team", body: "Organisations interested in sponsorship or collaboration can contact the team to begin a conversation." },
-    ],
-    actionLabel: "Contact the team",
     actionHref: "/contact",
   },
   media: {
@@ -139,12 +103,19 @@ const pageContent: Record<PageKey, PageContent> = {
   },
 };
 
+const contactDetails = [
+  { title: "Phone", note: "Speak with the team", value: "+233 30 700 0550", href: "tel:+233307000550" },
+  { title: "Tickets & VIP", note: "Ticket announcements and reservations", value: "tickets@ghana-homecoming.com", href: "mailto:tickets@ghana-homecoming.com" },
+  { title: "Partnerships", note: "Sponsorship and corporate opportunities", value: "partner@ghana-homecoming.com", href: "mailto:partner@ghana-homecoming.com" },
+  { title: "Media enquiries", note: "News, interviews, and press materials", value: "media@ghana-homecoming.com", href: "mailto:media@ghana-homecoming.com" },
+];
+
 export default function EventInfoPage({ page }: { page: PageKey }) {
   const content = pageContent[page];
 
   if (page === "legend") return <LegendPage />;
 
-  if (page === "experience" || page === "tickets" || page === "venue" || page === "partners" || page === "media") {
+  if (page === "tickets" || page === "media") {
     return <ComingSoonPage page={page} />;
   }
 
@@ -155,13 +126,17 @@ export default function EventInfoPage({ page }: { page: PageKey }) {
         <section className={styles.contactContent} aria-labelledby="contact-title">
           <p className={styles.eyebrow}><span />We’re here to help</p>
           <h1 id="contact-title">Contact <em>the team.</em></h1>
-          <p className={styles.contactIntro}>Choose a topic below to find the latest information about the Ghana @ 70 Homecoming Concert.</p>
+          <p className={styles.contactIntro}>Call or email us with any questions about the Ghana @ 70 Homecoming Concert.</p>
           <div className={styles.contactOptions}>
-            <Link href="/tickets"><span>01</span><strong>Tickets &amp; VIP</strong><small>Ticket announcements and reservations</small><i aria-hidden="true">→</i></Link>
-            <Link href="/partners"><span>02</span><strong>Partnerships</strong><small>Sponsorship and corporate opportunities</small><i aria-hidden="true">→</i></Link>
-            <Link href="/media"><span>03</span><strong>Media enquiries</strong><small>News, interviews, and press materials</small><i aria-hidden="true">→</i></Link>
+            {contactDetails.map((contact, index) => (
+              <a href={contact.href} key={contact.href}>
+                <span>0{index + 1}</span>
+                <div><strong>{contact.title}</strong><small>{contact.note}</small></div>
+                <b>{contact.value}</b>
+                <i aria-hidden="true">→</i>
+              </a>
+            ))}
           </div>
-          <p className={styles.contactNote}>More event information will be added as details are confirmed.</p>
         </section>
         <EventFooter homeHref="/" />
       </main>

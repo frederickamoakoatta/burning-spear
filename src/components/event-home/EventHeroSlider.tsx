@@ -9,26 +9,26 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
+import { getLoadedHeroSlides, heroImageProps, loadHeroSlides } from "@/utils/heroSlides";
 import styles from "./EventHeroSlider.module.scss";
 
-const fallbackSlides = ["/new/burning-logo.png"];
+// Keeps the hero text in place, with no image, until the slide list arrives.
+const pendingSlides = [""];
 
 export default function EventHeroSlider() {
-  const [slides, setSlides] = useState(fallbackSlides);
+  const [slides, setSlides] = useState(() => getLoadedHeroSlides() ?? pendingSlides);
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
 
   useEffect(() => {
+    if (slides !== pendingSlides) return;
     let isActive = true;
 
-    fetch("/api/sliders", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() as Promise<string[]> : []))
-      .then((images) => {
-        if (isActive && images.length > 0) setSlides(images);
-      })
-      .catch(() => undefined);
+    void loadHeroSlides().then((images) => {
+      if (isActive) setSlides(images);
+    });
 
     return () => { isActive = false; };
-  }, []);
+  }, [slides]);
 
   return (
     <section className={styles.hero} id="top" aria-label="Ghana at 70 Homecoming Concert">
@@ -50,15 +50,17 @@ export default function EventHeroSlider() {
       >
         {slides.map((image, index) => (
           <SwiperSlide key={image} className={styles.slide}>
-            <Image
-              className={styles.slideImage}
-              src={image}
-              alt=""
-              fill
-              priority={index === 0}
-              sizes="100vw"
-              quality={88}
-            />
+            {image && (
+              <Image
+                {...heroImageProps}
+                className={styles.slideImage}
+                src={image}
+                alt=""
+                loading="eager"
+                decoding="sync"
+                fetchPriority={index === 0 ? "high" : "auto"}
+              />
+            )}
             <div className={styles.imageTint} aria-hidden="true" />
             <div className={styles.content}>
               <p className={styles.eyebrow} id="artist"><span /><span className={styles.eyebrowDesktop}>HomeComing with Burning Spear · Accra, Ghana</span><span className={styles.eyebrowMobile}>Ghana @ 70 · Accra</span></p>

@@ -8,14 +8,15 @@
 .eyebrow > span { width: 34px; height: 2px; background: #f4b62b; box-shadow: 0 0 10px rgba(244,182,43,.45); }
 .hero h1 { display: grid; margin: 0; color: #f7f4ed; font: 900 clamp(50px, 7vw, 95px)/.91 var(--font-lato), Arial, sans-serif; letter-spacing: -.065em; }
 .hero h1 em { color: #f4b62b; font-style: normal; }
-.lead { max-width: 640px; margin: 25px 0 0; color: #c9c7bf; font: 400 clamp(16px, 1.5vw, 19px)/1.7 var(--font-mukta), sans-serif; }
+.lead { display: grid; max-width: 640px; gap: 16px; margin: 28px 0 0; }
+.lead p { margin: 0; color: #d6d4cc; font: 400 17px/1.7 var(--font-mukta), sans-serif; text-shadow: 0 1px 12px rgba(5,6,5,.8); }
 .heroLink { display: inline-flex; align-items: center; gap: 12px; min-height: 42px; margin-top: 29px; padding: 0 18px 0 11px; border: 1px solid #f4b62b; border-radius: 999px; color: #f4b62b; font: 700 12px/1 var(--font-lato), Arial, sans-serif; letter-spacing: .02em; transition: color .2s, background .2s, transform .2s, box-shadow .2s; }
 .playIcon { display: grid; width: 25px; height: 25px; place-items: center; padding-left: 2px; border-radius: 50%; background: #f4b62b; color: #10110e; font-size: 9px; }
 .heroLink:hover { transform: translateY(-2px); background: #fff; color: #10110e; box-shadow: 0 8px 24px rgba(244,182,43,.18); }
 .heroLink:hover .playIcon { background: #10110e; color: #f4b62b; }
 .heroImage { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: min(65%, 940px); min-height: 100%; overflow: hidden; border: 0; border-radius: 0; background: transparent; box-shadow: none; animation: riseIn .9s .14s cubic-bezier(.2,.7,.2,1) both; }
 .heroImage img { object-fit: cover; object-position: 61% center; opacity: .9; }
-.imageShade { position: absolute; inset: 0; background: linear-gradient(90deg, #050605 0%, rgba(5,6,5,.94) 9%, rgba(5,6,5,.52) 34%, rgba(5,6,5,.04) 70%), linear-gradient(0deg, #050605 0%, transparent 24%, transparent 78%, #050605 100%); }
+.imageShade { position: absolute; inset: 0; background: linear-gradient(90deg, #050605 0%, rgba(5,6,5,.94) 12%, rgba(5,6,5,.78) 38%, rgba(5,6,5,.1) 75%), linear-gradient(0deg, #050605 0%, transparent 24%, transparent 78%, #050605 100%); }
 .heroImage::after { position: absolute; top: 15%; right: -17%; width: 47%; height: 55%; border: 2px solid rgba(244,182,43,.75); border-left-color: transparent; border-radius: 50%; content: ""; transform: rotate(-19deg); mask-image: linear-gradient(90deg, transparent, #000 28%, #000); pointer-events: none; }
 .heroMark { position: absolute; z-index: -1; right: -30px; bottom: 8px; color: rgba(244,182,43,.045); font: 900 clamp(120px, 24vw, 340px)/.8 var(--font-lato), Arial, sans-serif; letter-spacing: -.1em; pointer-events: none; }
 .legacy { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 9vw; padding: 105px clamp(26px, 10vw, 155px); border-block: 1px solid rgba(255,255,255,.08); background: linear-gradient(110deg, #0c0e0c, #090a09); }
@@ -93,6 +94,9 @@
 
 @keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
+@media (max-width: 1200px) {
+  .imageShade { background: linear-gradient(90deg, #050605 0%, rgba(5,6,5,.86) 55%, rgba(5,6,5,.6) 100%), linear-gradient(0deg, #050605 0%, transparent 24%, transparent 78%, #050605 100%); }
+}
 @media (max-width: 900px) {
   .hero { min-height: 660px; padding: 70px 5vw; }
   .heroImage { width: 78%; }
@@ -103,10 +107,10 @@
 @media (max-width: 680px) {
   .hero { min-height: 680px; padding: 58px 22px 50px; }
   .hero h1 { font-size: clamp(50px, 15vw, 78px); }
-  .lead { font-size: 16px; }
-  .heroImage { top: auto; bottom: 0; width: 100%; height: 62%; min-height: 0; }
+  .lead p { font-size: 16px; }
+  .heroImage { top: 0; bottom: auto; width: 100%; height: 620px; min-height: 0; }
   .heroImage img { object-position: 62% center; }
-  .imageShade { background: linear-gradient(180deg, #050605 0%, rgba(5,6,5,.55) 26%, rgba(5,6,5,.08) 70%, #050605 100%), linear-gradient(90deg, rgba(5,6,5,.45), transparent 90%); }
+  .imageShade { background: linear-gradient(180deg, rgba(5,6,5,.7) 0%, rgba(5,6,5,.45) 18%, rgba(5,6,5,.82) 45%, #050605 100%); }
   .heroMark { right: -22px; bottom: -15px; font-size: 150px; }
   .legacy { grid-template-columns: 1fr; gap: 40px; padding: 70px 22px; }
   .journey { grid-template-columns: 1fr; gap: 13px; padding: 24px 22px; }

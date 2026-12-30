@@ -4,36 +4,15 @@ import EventFooter from "./EventFooter";
 import homepageStyles from "./EventHomepage.module.scss";
 import styles from "./ComingSoonPage.module.scss";
 
-type ComingSoonKey = "experience" | "tickets" | "venue" | "partners" | "media";
+type ComingSoonKey = "tickets" | "media";
 
 const comingSoonContent: Record<ComingSoonKey, { eyebrow: string; title: string; accent: string; description: string; details: string[] }> = {
-  experience: {
-    eyebrow: "One night. A lifetime of memories.",
-    title: "The Experience",
-    accent: "Feel the homecoming take shape.",
-    description: "The concert programme, hospitality, and dress theme are coming together. Get ready for an unforgettable celebration of music, culture, and home.",
-    details: ["Concert programme", "Hospitality & VIP", "Dress theme"],
-  },
   tickets: {
     eyebrow: "Your place in history",
     title: "Tickets & VIP",
     accent: "The front row is almost ready.",
     description: "We’re putting the finishing touches on ticket categories, VIP hospitality, and reservations. Official details will be announced here soon.",
     details: ["General admission", "VIP experiences", "Group reservations"],
-  },
-  venue: {
-    eyebrow: "Make the journey home",
-    title: "Venue & Travel",
-    accent: "Accra is getting ready to welcome you.",
-    description: "Venue access, accommodation, and visitor information are on the way. We’re gathering everything you need to plan your trip with confidence.",
-    details: ["Venue information", "Accommodation", "Travel guidance"],
-  },
-  partners: {
-    eyebrow: "Build something historic",
-    title: "Partners",
-    accent: "Let’s make this moment matter.",
-    description: "Sponsorship and corporate opportunities are being prepared for organisations ready to help bring this celebration to life.",
-    details: ["Sponsorship opportunities", "Corporate hospitality", "Event partnerships"],
   },
   media: {
     eyebrow: "The story is unfolding",

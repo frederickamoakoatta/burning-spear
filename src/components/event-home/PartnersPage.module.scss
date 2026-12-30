@@ -1,0 +1,67 @@
+$gutter: clamp(24px, 7vw, 110px);
+
+.page { min-height: 100vh; overflow: hidden; background: #050605; }
+.page :global([data-scroll-reveal]) { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.page :global([data-scroll-reveal].homepageScrollRevealed) { opacity: 1; transform: none; }
+.page em { color: #f4b62b; font-style: normal; }
+
+.hero { position: relative; display: flex; min-height: min(580px, calc(100vh - 100px)); align-items: center; overflow: hidden; padding: 90px $gutter; isolation: isolate; }
+.hero::before { position: absolute; z-index: -2; top: 50%; right: -12%; width: min(75vw, 1000px); aspect-ratio: 1; background: url("/features/sponsors-card-bg.jpg") center / cover; content: ""; transform: translateY(-50%); mask-image: radial-gradient(circle, #000 45%, transparent 70%); }
+.hero::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #050605, transparent 30%), linear-gradient(90deg, rgba(5,6,5,.95), rgba(5,6,5,.7) 45%, rgba(5,6,5,.2)); content: ""; }
+.heroCopy { max-width: 760px; animation: riseIn .8s cubic-bezier(.2,.7,.2,1) both; }
+.eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 23px; color: #f4b62b; font: 700 12px/1.4 var(--font-mukta), sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow > span { width: 40px; height: 2px; flex: 0 0 auto; background: #f4b62b; box-shadow: 0 0 10px rgba(244,182,43,.45); }
+.hero h1 { margin: 0; color: #f7f4ed; font: 900 clamp(48px, 7.5vw, 100px)/.98 var(--font-lato), Arial, sans-serif; letter-spacing: -.05em; }
+.hero h1 em { display: block; }
+.lead { max-width: 620px; margin: 28px 0 0; color: #e2e0d8; font: 400 clamp(18px, 1.8vw, 22px)/1.6 var(--font-mukta), sans-serif; }
+
+.opportunity { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(40px, 6vw, 90px); padding: 100px $gutter; border-block: 1px solid rgba(255,255,255,.08); background: linear-gradient(110deg, #0d0f0c, #080908); }
+.flagRule { display: flex; gap: 4px; margin-bottom: 30px; }
+.flagRule i { width: 32px; height: 4px; border-radius: 4px; background: #ce2632; }
+.flagRule i:nth-child(2) { background: #f4b62b; }
+.flagRule i:nth-child(3) { background: #168347; }
+.statement { margin: 0; color: #f6f3eb; font: 700 clamp(23px, 2.4vw, 33px)/1.38 var(--font-lato), Arial, sans-serif; letter-spacing: -.02em; text-wrap: pretty; }
+.opportunityImage { aspect-ratio: 1 / 1; border: 1px solid rgba(244,182,43,.4); border-radius: 400px 400px 16px 16px; background: url("/features/ghana.jpg") center / cover; box-shadow: 16px 16px 0 -1px #0b0c0a, 16px 16px 0 0 rgba(244,182,43,.5); }
+
+.audience { padding: 100px $gutter; background: radial-gradient(ellipse at 85% 15%, rgba(244,182,43,.07), transparent 35%), #050605; }
+.audience h2 { margin: 0 0 40px; color: #f6f3eb; font: 800 clamp(32px, 4.2vw, 54px)/1.08 var(--font-lato), Arial, sans-serif; letter-spacing: -.04em; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; min-height: 190px; flex-direction: column; justify-content: space-between; gap: 28px; margin: 0; padding: 26px 22px; border: 1px solid rgba(226,174,68,.28); border-radius: 13px; background: linear-gradient(145deg, #18160e, #0a0c0a); }
+.card:hover { border-color: rgba(244,182,43,.75); box-shadow: 0 12px 30px rgba(0,0,0,.3), 0 0 22px rgba(244,182,43,.08); }
+.icon { display: grid; width: 52px; height: 52px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(244,182,43,.6); border-radius: 50%; background: rgba(244,182,43,.07); }
+.icon svg { width: 24px; height: 24px; fill: none; stroke: #f4b62b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { margin: 0; color: #f5f1e8; font: 700 20px/1.25 var(--font-lato), Arial, sans-serif; }
+
+.closing { padding: 110px $gutter; border-block: 1px solid rgba(244,182,43,.27); background: radial-gradient(ellipse at 50% 130%, rgba(244,182,43,.18), transparent 60%), linear-gradient(rgba(8,9,8,.7), rgba(8,9,8,.7)), url("/features/section-bg.jpg") center / cover; text-align: center; }
+.closingCopy { max-width: 900px; margin: 0 auto; }
+.closing p { max-width: 640px; margin: 0 auto 26px; color: #d6d4cc; font: 400 20px/1.65 var(--font-mukta), sans-serif; text-wrap: balance; }
+.closing h2 { margin: 0; color: #f7f4ed; font: 900 clamp(36px, 5.4vw, 68px)/1.06 var(--font-lato), Arial, sans-serif; letter-spacing: -.04em; }
+.closing h2 em { display: block; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { min-height: 160px; }
+}
+
+@media (max-width: 900px) {
+  .hero::before { right: -40%; width: 120vw; opacity: .6; }
+  .hero::after { background: linear-gradient(0deg, #050605, transparent 30%), linear-gradient(90deg, rgba(5,6,5,.9), rgba(5,6,5,.6)); }
+  .opportunity { grid-template-columns: 1fr; }
+  .opportunityImage { width: 100%; max-width: 480px; justify-self: center; }
+}
+
+@media (max-width: 640px) {
+  .hero { min-height: 480px; padding: 70px 22px; }
+  .opportunity, .audience, .closing { padding: 68px 22px; }
+  .opportunityImage { width: calc(100% - 12px); justify-self: start; box-shadow: 10px 10px 0 -1px #0b0c0a, 10px 10px 0 0 rgba(244,182,43,.5); }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; padding: 16px 18px; }
+  .closing p { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page :global([data-scroll-reveal]) { opacity: 1; transform: none; transition: none; }
+  .heroCopy { animation: none; }
+}

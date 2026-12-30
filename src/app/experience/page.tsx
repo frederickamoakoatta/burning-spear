@@ -1,5 +1,5 @@
-import EventInfoPage from "@/components/event-home/EventInfoPage";
+import ExperiencePage from "@/components/event-home/ExperiencePage";
 
-export default function ExperiencePage() {
-  return <EventInfoPage page="experience" />;
+export default function Experience() {
+  return <ExperiencePage />;
 }
