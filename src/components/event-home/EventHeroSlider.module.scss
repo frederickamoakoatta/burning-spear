@@ -7,7 +7,7 @@
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: #d0c9b9; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 .eyebrow > span:first-child { width: 23px; height: 2px; flex: 0 0 23px; background: #f4b62b; }
 .eyebrowMobile { display: none; }
-.content h1 { max-width: 700px; margin: 0; color: #f8f4ea; font: 900 clamp(40px, 5.2vw, 70px)/.98 var(--font-lato), Arial, sans-serif; letter-spacing: -.055em; text-wrap: balance; }
+.content h1 { max-width: 700px; margin: 0; color: #f8f4ea; font: 900 clamp(36px, 4.4vw, 58px)/1.05 var(--font-lato), Arial, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
 .content h1 em { margin-left: .1em; color: #f4b62b; font-style: normal; }
 .artistName { white-space: nowrap; }
 .description { max-width: 485px; margin: 24px 0 0; color: #dedbd3; font: 400 16px/1.7 var(--font-mukta), sans-serif; }
@@ -32,11 +32,11 @@
 .arrows button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .arrows button:disabled { opacity: .45; }
 .heroMeta { position: absolute; z-index: 4; right: clamp(24px, 5vw, 80px); bottom: 116px; display: flex; gap: clamp(20px, 4vw, 54px); }
-.heroMeta > div { display: flex; align-items: center; gap: 10px; }
-.metaIcon { color: #f4b62b; font-size: 23px; }
-.heroMeta p { display: grid; gap: 4px; margin: 0; }
-.heroMeta small { color: #d0c9b9; font: 600 9px/1 var(--font-mukta), sans-serif; letter-spacing: .11em; text-transform: uppercase; }
-.heroMeta strong { color: #fff; font: 700 12px/1.2 var(--font-lato), Arial, sans-serif; }
+.heroMeta > div { display: flex; align-items: center; gap: 12px; }
+.metaIcon { color: #f4b62b; font-size: 32px; }
+.heroMeta p { display: grid; gap: 5px; margin: 0; }
+.heroMeta small { color: #d0c9b9; font: 600 12px/1 var(--font-mukta), sans-serif; letter-spacing: .11em; text-transform: uppercase; }
+.heroMeta strong { color: #fff; font: 700 20px/1.2 var(--font-lato), Arial, sans-serif; }
 .metaMobile { display: none; }
 .flagRule { position: absolute; z-index: 4; right: 0; bottom: 0; left: 0; display: grid; height: 4px; grid-template-columns: repeat(3, 1fr); }
 .flagRule span:nth-child(1) { background: #ce2632; }
@@ -64,17 +64,17 @@
   .eyebrow > span:first-child { width: 18px; flex-basis: 18px; }
   .eyebrowDesktop { display: none; }
   .eyebrowMobile { display: inline; }
-  .content h1 { max-width: 420px; font-size: clamp(29px, 7.7vw, 36px); line-height: 1.02; }
+  .content h1 { max-width: 420px; font-size: clamp(26px, 6.8vw, 32px); line-height: 1.08; }
   .description { display: none; }
   .actions { margin-top: 17px; }
   .primaryButton { min-height: 42px; gap: 14px; padding-inline: 16px; font-size: 12px; }
   .secondaryButton { display: none; }
   .heroMeta { right: auto; bottom: 65px; left: 21px; display: flex; gap: 14px; }
-  .heroMeta > div { gap: 6px; }
-  .metaIcon { font-size: 16px; }
+  .heroMeta > div { gap: 8px; }
+  .metaIcon { font-size: 22px; }
   .heroMeta p { display: block; }
   .heroMeta small { display: none; }
-  .heroMeta strong { font-size: 9px; white-space: nowrap; }
+  .heroMeta strong { font-size: 14px; white-space: nowrap; }
   .metaDesktop { display: none; }
   .metaMobile { display: inline; }
   .controls { bottom: 20px; left: 21px; gap: 12px; }

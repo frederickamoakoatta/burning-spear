@@ -63,8 +63,8 @@ export default function EventHeroSlider() {
             )}
             <div className={styles.imageTint} aria-hidden="true" />
             <div className={styles.content}>
-              <p className={styles.eyebrow} id="artist"><span /><span className={styles.eyebrowDesktop}>HomeComing with Burning Spear · Accra, Ghana</span><span className={styles.eyebrowMobile}>Ghana @ 70 · Accra</span></p>
-              <h1>Ghana <em>@70</em><br />with <span className={styles.artistName}>Burning Spear</span></h1>
+              {/* <p className={styles.eyebrow} id="artist"><span /><span className={styles.eyebrowDesktop}>HomeComing with Burning Spear · Accra, Ghana</span><span className={styles.eyebrowMobile}>Ghana @ 70 · Accra</span></p> */}
+              <h1>Ghana <em>@ 70</em> Homecoming Concert featuring <span className={styles.artistName}>Burning Spear</span>.</h1>
               <p className={styles.description}>One night celebrating Ghanaian independence, African music, and the voices that carry our story around the world.</p>
               <div className={styles.actions}>
                 <Link className={styles.primaryButton} href="#updates">Get ticket updates <span aria-hidden="true">→</span></Link>
